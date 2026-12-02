@@ -1,0 +1,68 @@
+Third-party components and licence status
+=========================================
+
+This repository contains a mixture of my own code and vendor/third-party code. The
+distinction matters: only the code listed under "my own code" was written by me.
+
+1. Not imported, not modified, not mine
+---------------------------------------
+robot_rplidar (Slamtec / RoboPeak lidar driver)
+    Upstream licence header, file `app/src/robot_rplidar/LICENSE`, first lines:
+        Copyright (c) 2009 - 2014 RoboPeak Team
+        Copyright (c) 2014 - 2018 Shanghai Slamtec Co., Ltd.
+    Status: third-party. Not imported into this repository. Where a lidar is
+    needed it is an external dependency, built from its own source tree.
+
+ros2_astra_camera (Orbbec Astra depth camera driver)
+    Upstream `astra_camera/package.xml` declares:
+        <license>TODO: License declaration</license>
+    Status: third-party, licence not declared upstream. Not imported into this
+    repository; external dependency only.
+
+sdk/rk3588_sdk, tools/npu, targets/rk3588 (vendor BSP, prebuilt NPU tooling)
+    Status: vendor material, licence not stated in the upstream tree. Not imported.
+
+2. Imported unchanged (vendor code, kept byte-identical where possible)
+-----------------------------------------------------------------------
+STM32F4 HAL driver (`stm32/vendor/st/`)
+    Copyright (c) 2017 STMicroelectronics. BSD 3-Clause.
+    Subset imported: the HAL modules enabled in `stm32/board/hal_conf.h`
+    (hal, cortex, rcc, gpio, dma, can, i2c, pwr, tim, flash) plus all HAL headers.
+
+CMSIS Core + CMSIS Device (`stm32/vendor/cmsis/`)
+    Copyright (c) 2009-2021 Arm Limited. Apache-2.0.
+    Subset imported: `CMSIS/Include`, `CMSIS/Device/ST/STM32F4xx/Include`, and the
+    GCC startup template `startup_stm32f407xx.s`.
+
+FreeRTOS kernel (`stm32/vendor/rtos/`)
+    Copyright (c) 2020-2021 Amazon.com, Inc. or its affiliates. MIT.
+    Kernel version string in the imported headers: see `include/task.h`.
+    Note on the compiler port: only the RVDS (armcc) port was originally included
+    in the FreeRTOS drop, which arm-none-eabi-gcc cannot assemble. The GCC/ARM_CM4F
+    port files (`port.c`, `portmacro.h`) were taken from the FreeRTOS V10.6.x
+    distribution, because the two kernel header sets are the same development line.
+    No FreeRTOS source file was edited.
+
+CMSIS-RTOS2 wrapper (`stm32/vendor/rtos/cmsis_rtos_v2/`)
+    Copyright (c) 2013-2020 Arm Limited / STMicroelectronics. Apache-2.0.
+
+SEGGER RTT (`stm32/vendor/segger/`)
+    Copyright (c) 1995-2019 SEGGER Microcontroller GmbH. SEGGER's permissive
+    "free for use with SEGGER tools" licence; redistributed here only because the
+    firmware links it.
+
+3. My own code
+--------------
+    stm32/app/**            control, bus, sense, console, task units
+    stm32/board/**          board bring-up written/edited by me on top of CubeMX output
+    stm32/cmake/**, CMakeLists.txt, CMakePresets.json
+    app/src/robot_can_gateway/**, app/src/robot_ai/**,
+    app/src/robot_bringup/**, app/src/robot_sim/**
+    tests/host/**
+    docs/**
+
+    This code is structured around logic read from an unlicensed source tree
+    (whose README mentions MIT without shipping a `LICENSE` file). Because default
+    copyright applies to that source and this repository has no top-level
+    `LICENSE`, this repository is not offered for sale and is not a redistributable
+    distribution.

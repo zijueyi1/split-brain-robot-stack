@@ -1,0 +1,35 @@
+# build inputs: CMake + ninja
+build/
+build-*/
+cmake-build-*/
+compile_commands.json
+
+# colcon / ament
+install/
+log/
+app/build/
+app/install/
+app/log/
+
+# firmware artefacts
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.lst
+*.sct
+*.axf
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+
+# editors / os
+.DS_Store
+.vscode/
+.idea/
+*.swp
