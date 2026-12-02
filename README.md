@@ -1,5 +1,7 @@
 # split-brain robot stack — MCU real-time loop + Linux CAN bridge
 
+[![CI](https://github.com/zijueyi1/split-brain-robot-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/zijueyi1/split-brain-robot-stack/actions/workflows/ci.yml)
+
 **Licence status: this repository has no top-level LICENSE and is therefore not for sale.**
 Its source is an unlicensed tree (whose README mentions MIT without shipping a
 `LICENSE` file), so default copyright applies to that source — and it applies here
