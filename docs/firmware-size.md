@@ -70,7 +70,7 @@ ledger caught the dropped `HAL_TIM_PeriodElapsedCallback` during the `timebase.c
 ## ROS 2 package build artefacts
 
 Measured in `ros:humble-ros-base` (arm64) with the repository copied under `$HOME`
-(Colima shares `$HOME` and leaves `/Volumes/...` empty inside the container):
+(Colima shares `$HOME` and leaves `<external-volume>/...` empty inside the container):
 
 ```sh
 colcon build --base-paths app/src --packages-select robot_can_gateway robot_bringup robot_sim

@@ -6,7 +6,7 @@ Environment measured on macOS arm64.
 
 - No native ROS 2 on macOS; there is no official Humble build for arm64 macOS.
 - `colima` + `docker` are available with the `ros:humble-ros-base` image (arm64).
-- **Mount caveat:** Colima only shares `$HOME` by default. Binding `/Volumes/...` into the
+- **Mount caveat:** Colima only shares `$HOME` by default. Binding `<external-volume>/...` into the
   container yields an empty directory, so the build runs on a copy under `$HOME`:
 
   ```sh
